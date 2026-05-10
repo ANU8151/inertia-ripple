@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "jsxImportSource": "ripple",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "ripple": ["./node_modules/ripple"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsrx", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
