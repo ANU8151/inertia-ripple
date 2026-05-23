@@ -22,7 +22,8 @@
     "dev": "vite",
     "build": "vite build && tsrx-tsc --emitDeclarationOnly",
     "test": "vitest run",
-    "typecheck": "tsrx-tsc --noEmit"
+    "typecheck": "tsrx-tsc --noEmit",
+    "postinstall": "patch-package"
   },
   "peerDependencies": {
     "@inertiajs/core": "3.1.1",
@@ -38,6 +39,7 @@
     "@tsrx/typescript-plugin": "^0.3.53",
     "eslint": "^10.3.0",
     "happy-dom": "^20.9.0",
+    "patch-package": "^8.0.1",
     "prettier": "^3.8.3",
     "ripple": "latest",
     "typescript": "^5.9.3",

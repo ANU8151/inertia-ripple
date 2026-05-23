@@ -1,0 +1,13 @@
+diff --git a/node_modules/ripple/src/runtime/internal/client/blocks.js b/node_modules/ripple/src/runtime/internal/client/blocks.js
+index a22c9b8..385480f 100644
+--- a/node_modules/ripple/src/runtime/internal/client/blocks.js
++++ b/node_modules/ripple/src/runtime/internal/client/blocks.js
+@@ -456,7 +456,7 @@ export function destroy_block(block, remove_dom = true) {
+ 		(f & HEAD_BLOCK) !== 0
+ 	) {
+ 		var s = block.s;
+-		if (s !== null) {
++		if (s !== null && s.start !== undefined) {
+ 			remove_block_dom(s.start, s.end);
+ 			removed = true;
+ 		}
