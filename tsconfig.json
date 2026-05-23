@@ -2,21 +2,23 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
     "moduleResolution": "bundler",
-    "strict": true,
+    "allowArbitraryExtensions": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
     "jsx": "preserve",
     "jsxImportSource": "ripple",
-    "esModuleInterop": true,
+    "strict": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
     "declaration": true,
-    "declarationMap": true,
-    "outDir": "dist",
-    "baseUrl": ".",
-    "paths": {
-      "ripple": ["./node_modules/ripple"]
-    }
-  },
-  "include": ["src/**/*.ts", "src/**/*.tsrx", "tests/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+    "noEmit": false,
+    "isolatedModules": true,
+    "plugins": [{ "name": "@tsrx/typescript-plugin" }]
+  }
 }

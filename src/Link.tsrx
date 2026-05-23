@@ -1,41 +1,47 @@
-import { router, Method, VisitOptions } from '@inertiajs/core'
+import { router } from '@inertiajs/core'
+import type { LinkProps } from './types'
+import { track } from 'ripple'
+export type { LinkProps }
 
-export interface LinkProps extends VisitOptions {
-  href: string
-  method?: Method
-  as?: string
-  children?: any
-  [key: string]: any
+function shouldIntercept(event: MouseEvent): boolean {
+  const isLeftClick = event.button === 0
+  const hasModifier = event.metaKey || event.ctrlKey || event.altKey || event.shiftKey
+  const isTargetSelf = !event.currentTarget || !(event.currentTarget as HTMLAnchorElement).target || (event.currentTarget as HTMLAnchorElement).target === '_self'
+  
+  return isLeftClick && !hasModifier && isTargetSelf && !event.defaultPrevented
 }
 
-/**
- * Link component that intercepts navigation and uses the Inertia router.
- */
 export component Link({
   href,
   method = 'get',
   data = {},
-  replace = false,
-  preserveScroll = false,
-  preserveState = null,
-  only = [],
-  headers = {},
-  queryStringArrayFormat = 'brackets',
-  onBefore = () => {},
-  onStart = () => {},
-  onProgress = () => {},
-  onSuccess = () => {},
-  onError = () => {},
-  onCancel = () => {},
-  onFinish = () => {},
-  as: Tag = 'a',
+  as = 'a',
   children,
+  onClick,
+  // Exclude Inertia callbacks and visit options from DOM attributes
+  onError,
+  onSuccess,
+  onBefore,
+  onStart,
+  onProgress,
+  onFinish,
+  preserveState,
+  preserveScroll,
+  replace,
+  only,
+  except,
+  headers,
+  queryStringArrayFormat,
+  async,
   ...props
 }: LinkProps) {
-  const handleClick = (event: MouseEvent) => {
+  const handleClick = (event: any) => {
+    if (onClick) {
+      onClick(event)
+    }
+
     if (shouldIntercept(event)) {
       event.preventDefault()
-      
       router.visit(href, {
         method,
         data,
@@ -43,32 +49,27 @@ export component Link({
         preserveScroll,
         preserveState,
         only,
+        except,
         headers,
         queryStringArrayFormat,
+        async,
         onBefore,
         onStart,
         onProgress,
         onSuccess,
         onError,
-        onCancel,
         onFinish,
       })
     }
   }
 
-  const shouldIntercept = (event: MouseEvent): boolean => {
-    const isModifierKey = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
-    const isLeftClick = event.button === 0
-    const isTargetBlank = (event.currentTarget as HTMLAnchorElement | null)?.target === '_blank'
+  let tag: any = track(as)
 
-    return !isModifierKey && isLeftClick && !isTargetBlank && !event.defaultPrevented
-  }
-
-  <Tag 
-    href={Tag === 'a' ? href : undefined} 
-    onClick={handleClick} 
+  <@tag
+    href={as === 'a' ? href : undefined}
+    onClick={handleClick}
     {...props}
   >
     {children}
-  </Tag>
+  </@tag>
 }

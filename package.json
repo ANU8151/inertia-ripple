@@ -10,9 +10,9 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "import": "./dist/inertia-ripple.js",
-      "require": "./dist/inertia-ripple.umd.cjs"
+      "require": "./dist/inertia-ripple.umd.cjs",
+      "types": "./dist/index.d.ts"
     }
   },
   "files": [
@@ -20,23 +20,29 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vue-tsc --emitDeclarationOnly",
+    "build": "vite build && tsrx-tsc --emitDeclarationOnly",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "lint": "tsc --noEmit"
+    "typecheck": "tsrx-tsc --noEmit"
   },
   "peerDependencies": {
-    "@inertiajs/core": "^1.0.0",
-    "ripple": "workspace:*"
+    "@inertiajs/core": "3.1.1",
+    "ripple": "latest"
   },
   "devDependencies": {
-    "@inertiajs/core": "^1.0.0",
+    "@inertiajs/core": "3.1.1",
+    "@ripple-ts/language-server": "^0.3.53",
+    "@ripple-ts/vite-plugin": "latest",
+    "@tsrx/eslint-parser": "^0.3.53",
+    "@tsrx/eslint-plugin": "^0.3.53",
+    "@tsrx/prettier-plugin": "^0.3.53",
+    "@tsrx/typescript-plugin": "^0.3.53",
+    "eslint": "^10.3.0",
+    "happy-dom": "^20.9.0",
+    "prettier": "^3.8.3",
     "ripple": "latest",
-    "typescript": "^5.0.0",
+    "typescript": "^5.9.3",
     "vite": "^5.0.0",
-    "vite-plugin-ripple": "latest",
     "vitest": "^1.0.0",
-    "happy-dom": "^13.0.0",
-    "vue-tsc": "^2.0.0"
+    "vue-tsc": "^3.2.8"
   }
 }
